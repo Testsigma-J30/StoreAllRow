@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Row Numbers</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        table {
+            border-collapse: collapse;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, button {
+            margin: 5px;
+            padding: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Find Row Numbers Containing Text</h2>
+
+<label>Table ID (ui-identifier):</label>
+<input type="text" id="tableId" value="employeeTable">
+
+<label>Search Text (test-data1):</label>
+<input type="text" id="searchText">
+
+<button onclick="findRows()">Find Rows</button>
+
+<div class="result" id="result"></div>
+
+<table id="employeeTable">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Department</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>101</td>
+            <td>John</td>
+            <td>QA</td>
+        </tr>
+        <tr>
+            <td>102</td>
+            <td>Mary</td>
+            <td>Development</td>
+        </tr>
+        <tr>
+            <td>103</td>
+            <td>John</td>
+            <td>Support</td>
+        </tr>
+        <tr>
+            <td>104</td>
+            <td>David</td>
+            <td>QA</td>
+        </tr>
+    </tbody>
+</table>
+
+<script>
+    function findRows() {
+        const uiIdentifier = document.getElementById('tableId').value;
+        const searchText = document.getElementById('searchText').value.toLowerCase();
+
+        const table = document.getElementById(uiIdentifier);
+
+        if (!table) {
+            document.getElementById('result').innerText =
+                'Table not found.';
+            return;
+        }
+
+        const rows = table.querySelectorAll('tbody tr');
+        const testData2 = [];
+
+        rows.forEach((row, index) => {
+            const cells = row.querySelectorAll('td');
+
+            const matchFound = Array.from(cells).some(cell =>
+                cell.textContent.toLowerCase().includes(searchText)
+            );
+
+            if (matchFound) {
+                // Row numbers start from 1
+                testData2.push(index + 1);
+            }
+        });
+
+        document.getElementById('result').innerText =
+            `test-data2 = [${testData2.join(', ')}]`;
+    }
+</script>
+
+</body>
+</html>
